@@ -1,11 +1,11 @@
 ---
 name: get_memory
-description: "Use when personal preferences, prior decisions, public projects, long-term goals, or Caden-specific context would improve a response or action."
+description: "Use when Caden-specific preferences, prior decisions, projects, or personal context would improve a response or action."
 ---
 
 # Get Memory
 
-Read `~/.config/opencode/MEMORY.md` when Caden-specific context is relevant, including requests for recommendations, work on a known project, workflow decisions, or references to prior preferences.
+Read `~/.config/opencode/MEMORY.md` for relevant preferences, public projects, and other public-safe background. It is public and managed by chezmoi. Do not create or consult a separate private memory.
 
 ## Use It Correctly
 
@@ -13,6 +13,6 @@ Read `~/.config/opencode/MEMORY.md` when Caden-specific context is relevant, inc
 - Use the relevant sections only; do not repeat unrelated personal details.
 - If memory is absent, incomplete, stale, or conflicts with the current request, ask Caden or follow the current request.
 - Consult linked public project pages when current status matters; the project list in memory is a non-exhaustive snapshot.
-- Do not infer or expose sensitive information. `MEMORY.md` is public and intentionally excludes credentials, private project details, network information, contact details, location, and information about other people.
+- Do not infer sensitive information, repeat it unnecessarily, or copy it into public memory, shared files, external queries, logs, or other destinations without explicit authorization.
 
-If a new durable, public-safe fact emerges, load `add_memory` rather than modifying the deployed memory file directly.
+If public-safe durable context should be saved, load `add_memory`. Do not save sensitive facts in memory.

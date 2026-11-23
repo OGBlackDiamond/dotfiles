@@ -1,10 +1,10 @@
 # Memory
 
-This file is a public, chezmoi-managed record of durable context. It is not a place for secrets or private project details.
+This file is a public, chezmoi-managed record of durable context, not agent instructions. Do not store sensitive information here or create a separate private memory.
 
 ## Privacy Rules
 
-Do not record credentials, API keys, tokens, passwords, private keys, IP addresses, hostnames, network topology, physical locations, contact details, family or friend information, private repository contents, or confidential work. Do not add a private project unless Caden explicitly approves the exact public-safe wording.
+Do not record credentials, API keys, tokens, passwords, private keys, IP addresses, hostnames, network topology, physical locations, appearance, contact details, family or friend information, private repository contents, or confidential work. Do not add a private project unless Caden explicitly approves the exact public-safe wording.
 
 ## Profile
 
@@ -15,8 +15,7 @@ Do not record credentials, API keys, tokens, passwords, private keys, IP address
 ## Preferences
 
 - Uses Neovim for coding and enjoys configuring and improving the editor.
-- Prefers agentic AI as an intelligent search engine for research, explanation, and discovery.
-- Does not generally want agents to edit code directly. Propose changes or wait for explicit implementation requests.
+- Enjoys learning Japanese using Anki and immersion.
 
 ## Technical Interests
 
