@@ -95,6 +95,7 @@ vim.api.nvim_create_autocmd("FileType", {
             qml = "qmljs",
             tex = "latex",
             plaintex = "latex",
+            rmd = "markdown",
         }
         local parser = parser_by_ft[ft] or ft
         local installed = cfg.get_installed()

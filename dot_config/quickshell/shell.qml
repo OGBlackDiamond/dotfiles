@@ -264,7 +264,7 @@ ShellRoot {
     Process {
       id: weatherFetch
       command: [
-        "curl", "--fail", "--silent", "--show-error",
+        "curl", "--fail", "--silent", "--show-error", "--max-time", "30",
         `https://api.open-meteo.com/v1/forecast?latitude=${weatherLocation.latitude}&longitude=${weatherLocation.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=${weatherLocation.timezone}&forecast_days=7`
       ]
       stdout: StdioCollector {

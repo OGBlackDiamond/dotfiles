@@ -66,7 +66,7 @@
   "mcp": {
     "obsidian": {
       "type": "local",
-      "command": ["npx", "-y", "obsidian-mcp-pro"],
+      "command": ["sh", "-c", "if [ -f \"$OBSIDIAN_VAULT_PATH/.opencode/embedding-env.sh\" ]; then . \"$OBSIDIAN_VAULT_PATH/.opencode/embedding-env.sh\"; fi; exec npx -y obsidian-mcp-pro"],
       "environment": {
         "OBSIDIAN_VAULT_PATH": "/home/caden/Documents/obsidan-vault"
       }

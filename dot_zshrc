@@ -72,3 +72,6 @@ export SDKMAN_DIR="$HOME/.sdkman"
 # opencode
 export PATH=/home/caden/.opencode/bin:$PATH
 export OPENCODE_ENABLE_EXA=1
+
+# R
+export R_LIBS_USER="$HOME/R/library"
