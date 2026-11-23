@@ -1,0 +1,30 @@
+{{ if eq .machineType "laptop" }}[Unit]
+Description=On-demand Obsidian vault NPU embedding server
+ConditionPathExists=%h/Documents/obsidan-vault/.opencode/embedding-server-npu.sh
+ConditionPathExists=%h/.cache/obsidian-vault-ovms/config.json
+ConditionPathExists=/dev/accel/accel0
+
+[Service]
+Type=simple
+ExecStart=/bin/sh %h/Documents/obsidan-vault/.opencode/embedding-server-npu.sh
+ExecStop=-/usr/bin/docker stop --timeout 10 obsidian-vault-ovms-npu
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+{{ else }}[Unit]
+Description=On-demand Obsidian vault embedding router
+ConditionPathExists=%h/Documents/obsidan-vault/.opencode/embedding-server.sh
+ConditionPathExists=%h/.config/llama.cpp/vault-embeddings.ini
+
+[Service]
+Type=simple
+ExecStart=/bin/sh %h/Documents/obsidan-vault/.opencode/embedding-server.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+{{ end }}
