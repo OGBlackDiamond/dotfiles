@@ -26,7 +26,39 @@
           }
         }
       }
-    }{{ end }}
+    }{{ end }},
+    "github-copilot": {
+      "models": {
+        "gpt-4.1": {
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "gpt-5.3-codex": {
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 32768
+          }
+        },
+        "claude-sonnet-4.5": {
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "claude-opus-4.5": {
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        }
+      }
+    }
   },
   {{ if eq .machineType "desktop" }}"providers": {
     "llama-cpp": {
@@ -75,7 +107,7 @@
   "mcp": {
     "obsidian": {
       "type": "local",
-      "command": ["sh", "-c", "if [ -f \"$OBSIDIAN_VAULT_PATH/.opencode/embedding-env.sh\" ]; then . \"$OBSIDIAN_VAULT_PATH/.opencode/embedding-env.sh\"; fi; exec npx -y obsidian-mcp-pro"],
+      "command": ["sh", "-c", "if [ -f \"$OBSIDIAN_VAULT_PATH/.opencode/embedding-env{{ if eq .machineType "laptop" }}-npu{{ end }}.sh\" ]; then . \"$OBSIDIAN_VAULT_PATH/.opencode/embedding-env{{ if eq .machineType "laptop" }}-npu{{ end }}.sh\"; fi; exec npx -y obsidian-mcp-pro"],
       "environment": {
         "OBSIDIAN_VAULT_PATH": "/home/caden/Documents/obsidan-vault"
       }

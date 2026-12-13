@@ -93,6 +93,19 @@ vim.lsp.config("arduino_language_server", {
         "-fqbn",
         "arduino:avr:mega",
     },
+    -- arduino-language-server forwards these capabilities verbatim to clangd
+    -- (ls/ls.go:233), but its LSP library cannot decode the InsertReplaceEdit
+    -- clangd then returns, so every completion request fails with
+    -- "json: undefined required field range into lsp.TextEdit".
+    -- Plain TextEdit keeps completion working; clangd uses the same insert
+    -- range that blink.cmp picks by default, so behavior is unchanged.
+    capabilities = {
+        textDocument = {
+            completion = {
+                completionItem = { insertReplaceSupport = false },
+            },
+        },
+    },
 })
 
 vim.lsp.config("gopls", {
