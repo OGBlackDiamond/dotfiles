@@ -1,0 +1,5 @@
+{{ if ne .machineType "desktop" }}
+.config/llama.cpp/llama-chat.ini
+.config/llama.cpp/qwen2.5-tools.jinja
+.config/systemd/user/llama-chat.service
+{{ end }}

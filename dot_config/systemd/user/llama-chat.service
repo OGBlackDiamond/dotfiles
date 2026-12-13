@@ -1,0 +1,12 @@
+[Unit]
+Description=On-demand llama.cpp chat model router
+ConditionPathExists=%h/.config/llama.cpp/llama-chat.ini
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/llama-server --models-preset %h/.config/llama.cpp/llama-chat.ini --offline --host 127.0.0.1 --port 18080 --cors-origins localhost --no-webui --models-max 1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

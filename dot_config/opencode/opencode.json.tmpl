@@ -1,0 +1,84 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "openai": {
+      "options": {
+        "headerTimeout": 60000,
+        "timeout": 600000,
+        "chunkTimeout": 60000
+      }
+    }{{ if ne .machineType "desktop" }},
+    "llama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "llama3.2:latest": {
+          "name": "Llama 3.2"
+        },
+        "gemma4:latest": {
+          "name": "Gemma 4",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        }
+      }
+    }{{ end }}
+  },
+  {{ if eq .machineType "desktop" }}"providers": {
+    "llama-cpp": {
+      "name": "llama.cpp (desktop)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:18080/v1"
+      },
+      "models": {
+        "gpt-oss-20b": {
+          "name": "GPT-OSS 20B (local)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 16384, "output": 4096 }
+        },
+        "gemma-4-26b": {
+          "name": "Gemma 4 26B (local)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 16384, "output": 4096 }
+        },
+        "qwen2.5-coder-14b": {
+          "name": "Qwen2.5 Coder 14B (local)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 16384, "output": 4096 }
+        },
+        "gpt-oss-20b-64k": {
+          "name": "GPT-OSS 20B 64K (local)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 4096 }
+        },
+        "gemma-4-26b-64k": {
+          "name": "Gemma 4 26B 64K (local)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 4096 }
+        },
+        "qwen2.5-coder-14b-32k": {
+          "name": "Qwen2.5 Coder 14B 32K (local)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 32768, "output": 4096 }
+        }
+      }
+    }
+  },{{ end }}
+  "compaction": {
+    "auto": true
+  },
+  "mcp": {
+    "obsidian": {
+      "type": "local",
+      "command": ["sh", "-c", "if [ -f \"$OBSIDIAN_VAULT_PATH/.opencode/embedding-env.sh\" ]; then . \"$OBSIDIAN_VAULT_PATH/.opencode/embedding-env.sh\"; fi; exec npx -y obsidian-mcp-pro"],
+      "environment": {
+        "OBSIDIAN_VAULT_PATH": "/home/caden/Documents/obsidan-vault"
+      }
+    }
+  }
+}

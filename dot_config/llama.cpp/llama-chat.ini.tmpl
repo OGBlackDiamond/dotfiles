@@ -1,0 +1,51 @@
+version = 1
+
+[gpt-oss-20b]
+hf-repo = ggml-org/gpt-oss-20b-GGUF:MXFP4
+ctx-size = 16384
+parallel = 1
+sleep-idle-seconds = 300
+load-on-startup = false
+
+[gemma-4-26b]
+hf-repo = google/gemma-4-26B-A4B-it-qat-q4_0-gguf:IT
+ctx-size = 16384
+parallel = 1
+sleep-idle-seconds = 300
+load-on-startup = false
+
+[qwen2.5-coder-14b]
+model = /data/models/qwen2.5-coder-14b-instruct-q5_k_m.gguf
+ctx-size = 16384
+parallel = 1
+chat-template-file = {{ .chezmoi.homeDir }}/.config/llama.cpp/qwen2.5-tools.jinja
+sleep-idle-seconds = 300
+load-on-startup = false
+
+[gpt-oss-20b-64k]
+hf-repo = ggml-org/gpt-oss-20b-GGUF:MXFP4
+ctx-size = 65536
+parallel = 1
+fit = on
+fit-target = 2048
+sleep-idle-seconds = 300
+load-on-startup = false
+
+[gemma-4-26b-64k]
+hf-repo = google/gemma-4-26B-A4B-it-qat-q4_0-gguf:IT
+ctx-size = 65536
+parallel = 1
+fit = on
+fit-target = 2048
+sleep-idle-seconds = 300
+load-on-startup = false
+
+[qwen2.5-coder-14b-32k]
+model = /data/models/qwen2.5-coder-14b-instruct-q5_k_m.gguf
+ctx-size = 32768
+parallel = 1
+fit = on
+fit-target = 2048
+chat-template-file = {{ .chezmoi.homeDir }}/.config/llama.cpp/qwen2.5-tools.jinja
+sleep-idle-seconds = 300
+load-on-startup = false
